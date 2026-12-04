@@ -1,8 +1,10 @@
 from collections import Counter
 from functools import reduce
 import operator
+import common.helpers as ch
 
-FILENAME = "d1/input.txt"
+file_path = ch.input_path(__file__)
+
 
 def prod(iterable): 
     return reduce(operator.mul, iterable, 1)
@@ -10,7 +12,7 @@ def prod(iterable):
 
 def first_and_second():
     nums = []
-    with open(FILENAME, "r", encoding="UTF-8") as file:
+    with open(file_path, "r", encoding="UTF-8") as file:
         nums = [int(num.strip()) for num in file.readlines()]
 
     freqs = Counter(nums)
